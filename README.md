@@ -2,9 +2,14 @@
 
 A shareable setup guide. It installs the design, animation and UI tooling from the original machine: what was added on 26 Nov 2026 plus the design-related skills and plugins installed there earlier. It is written to avoid the errors hit the first time.
 
-**How to use it:** open Claude Code in your home directory and say:
+## Quick start
 
-> Clone https://github.com/AjayVasan/claude-ui-toolkit-setup, read its `README.md` and follow it.
+> [!IMPORTANT]
+> Open Claude Code in your home directory and paste this:
+
+```text
+Clone https://github.com/AjayVasan/claude-ui-toolkit-setup, read its README.md and follow it.
+```
 
 Everything below the line is written for the agent.
 
