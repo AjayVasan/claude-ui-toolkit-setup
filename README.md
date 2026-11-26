@@ -30,7 +30,7 @@ You are setting up a UI/design toolkit for the person you are working with. Work
 
 ### Part 0 — Prerequisites
 
-Check these exist: `node`, `npm`, `git`, `bun`, and the `claude` CLI.
+Check these exist: `node`, `npm`, `git`, `bun`, and the `claude` CLI. Note the Node version: below v22, expect to need the bun fallback in Part 1.
 
 ```sh
 node --version && npm --version && git --version && bun --version && claude --version
@@ -64,6 +64,14 @@ git clone https://github.com/Nuclear-Marmalade/ux-psychology-skill.git ~/.claude
 ```
 
 Check: `ls ~/.claude/skills` shows the skills, and each folder contains a `SKILL.md`.
+
+**If the `skills` installer crashes or exits with a Node error:** it needs a recent Node.js, and failed on Node v20 on one machine. Do not upgrade Node without asking. Run the same commands through bun instead, replacing `npx -y skills@latest` with `bunx --bun skills@latest`.
+
+Then install the router skill from this repo. It is what ties the rest together: when the person types `/ui-toolkit <what to build>`, it makes the agent load the installed design and animation skills, use the MCP servers for real components, read the `llms.txt` files, check the result in a browser, and report which tools it used.
+
+```sh
+npx -y skills@latest add AjayVasan/claude-ui-toolkit-setup --skill ui-toolkit -g -y
+```
 
 Notes:
 - The installer prints a security rating for each skill. Show the person any rating of "High" or "Critical" before continuing. On the original machine `design-taste-frontend` was rated "Critical Risk" by one of the three scanners.
@@ -213,6 +221,7 @@ When finished, print this table to the person. Keep every link. Fill the Status 
 
 | Installed | What it is | Status | Learn more |
 |---|---|---|---|
+| ui-toolkit | Router skill from this repo: `/ui-toolkit` builds UI using everything below | | [SKILL.md](skills/ui-toolkit/SKILL.md) |
 | Emil Kowalski skills (20) | Animation, gestures, motion review, UI polish | | [GitHub](https://github.com/emilkowalski/skills) · [skills.sh](https://skills.sh/emilkowalski/skills) |
 | design-taste-frontend | "Anti-slop" website design skill | | [GitHub](https://github.com/Leonxlnx/taste-skill) |
 | hallmark | Design skill for new websites and pages | | [GitHub](https://github.com/nutlope/hallmark) |
@@ -247,7 +256,7 @@ When finished, print this table to the person. Keep every link. Fill the Status 
 | Anime.js | JavaScript animation library | | [animejs.com](https://animejs.com) |
 | React Bits | Animated React components (SplitText and more) | | [reactbits.dev](https://reactbits.dev) · [llms.txt](https://reactbits.dev/llms.txt) |
 
-After the table, add three short lines: what the person has to do themselves (restart Claude Code, `/impeccable init`, sign in to Figma with `/mcp`), where the `llms.txt` files were saved, which dev servers are running and on which ports, and anything that failed.
+After the table, add three short lines: what the person has to do themselves (restart Claude Code, try `/ui-toolkit`, `/impeccable init`, sign in to Figma with `/mcp`), where the `llms.txt` files were saved, which dev servers are running and on which ports, and anything that failed.
 
 ---
 
